@@ -11,13 +11,17 @@ contacts = {
 # Logic 
 def add_contact():
   global contasts
-  
+  number = None
   name = input("Name: ")
-  number = input("Number: ")
-  num1 = int(number)
+
+  try:
+      number = int(input("Number: "))
+  except ValueError as e:
+      print("Invalid Digit in number")
+  
   email= input("Email: ")
   contacts[name]={
-    "contact_number":num1,
+    "contact_number":number,
     "email":email
   }
   return contacts
